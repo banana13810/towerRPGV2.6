@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>塔RPG V4.3</title>
+<title>塔RPG V4.4</title>
 
 <style>
 *{box-sizing:border-box}
@@ -159,7 +159,7 @@ color:#aaa;
 
 <div class="game">
 
-<h2>🏯塔RPG V4.3</h2>
+<h2>🏯塔RPG V4.4</h2>
 
 <div class="panel">
 
@@ -221,7 +221,6 @@ EXP <span id="exp"></span><br>
 
 </div>
 
-
 <!-- 装備 -->
 
 <div class="panel">
@@ -237,7 +236,6 @@ EXP <span id="exp"></span><br>
 <div id="inventory" class="inventory"></div>
 
 </div>
-
 
 <!-- 自動売却 -->
 
@@ -258,13 +256,7 @@ EXP <span id="exp"></span><br>
 
 <label>
 🎒 インベントリが
-<input
-type="number"
-id="autoSellLimit"
-value="30"
-min="5"
-max="200"
->
+<input type="number" id="autoSellLimit" value="30" min="5" max="200">
 個以上になったら実行
 </label>
 
@@ -293,34 +285,19 @@ max="200"
 
 <label>
 ⚔ ATK
-<input
-type="number"
-id="autoSellATK"
-value="20"
-min="0"
->
+<input type="number" id="autoSellATK" value="20" min="0">
 以下なら対象
 </label>
 
 <label>
 🛡 DEF
-<input
-type="number"
-id="autoSellDEF"
-value="15"
-min="0"
->
+<input type="number" id="autoSellDEF" value="15" min="0">
 以下なら対象
 </label>
 
 <label>
 💧 MP
-<input
-type="number"
-id="autoSellMP"
-value="10"
-min="0"
->
+<input type="number" id="autoSellMP" value="10" min="0">
 以下なら対象
 </label>
 
@@ -330,12 +307,7 @@ min="0"
 
 <label>
 🔧 強化値
-<input
-type="number"
-id="autoSellPlus"
-value="9"
-min="0"
->
+<input type="number" id="autoSellPlus" value="9" min="0">
 以下なら対象
 </label>
 
@@ -344,11 +316,7 @@ min="0"
 <div class="setting">
 
 <label>
-<input
-type="checkbox"
-id="autoSellRequireAll"
-checked
->
+<input type="checkbox" id="autoSellRequireAll" checked>
 条件を「すべて満たした装備」だけ売る
 </label>
 
@@ -360,96 +328,52 @@ checked
 
 </div>
 
-
 <!-- ショップ -->
 
 <div class="panel">
 
 <h3>🏪ショップ</h3>
 
-<button onclick="buyPotion()">
-🧪HPポーション 20G
-</button>
-
-<button onclick="gacha()">
-🎰装備ガチャ 100G
-</button>
+<button onclick="buyPotion()">🧪HPポーション 20G</button>
+<button onclick="gacha()">🎰装備ガチャ 100G</button>
 
 </div>
-
 
 <!-- 裏の塔 -->
 
-<div
-class="panel"
-id="backTowerPanel"
-style="display:none"
->
+<div class="panel" id="backTowerPanel" style="display:none">
 
 <h3>🌌裏の塔</h3>
 
-<p>
-200階の最終ボス撃破で解放。
-</p>
+<p>200階の最終ボス撃破で解放。</p>
 
-<button
-class="big"
-onclick="enterBackTower()"
->
-🌌裏の塔へ
-</button>
-
-<button
-class="big"
-onclick="leaveBackTower()"
->
-🏯通常の塔へ
-</button>
+<button class="big" onclick="enterBackTower()">🌌裏の塔へ</button>
+<button class="big" onclick="leaveBackTower()">🏯通常の塔へ</button>
 
 </div>
-
 
 <!-- セーブ -->
 
 <div class="panel">
 
-<button
-class="big"
-onclick="save()"
->
-💾セーブ
-</button>
-
-<button
-class="big"
-onclick="load()"
->
-📂ロード
-</button>
+<button class="big" onclick="save()">💾セーブ</button>
+<button class="big" onclick="load()">📂ロード</button>
 
 </div>
-
 
 <!-- ログ -->
 
 <div class="panel">
 
 <h3>⚔戦闘ログ</h3>
-
 <div id="log" class="log"></div>
 
 </div>
 
 </div>
 
-
 <script>
-
-/* =========================
-基本
-========================= */
-
-let floor=1;
+  let floor=1;
 let level=1;
 let exp=0;
 let expMax=10;
@@ -506,7 +430,7 @@ let autoSellEnabled=false;
 let autoSellLimit=30;
 let autoSellRarity=0;
 
-let autoSellATK=20;
+let autoSellATK=2;
 let autoSellDEF=15;
 let autoSellMP=10;
 let autoSellPlus=9;
@@ -984,9 +908,7 @@ enemyAttack();
 update();
 
 }
-
-
-/* =========================
+  /* =========================
 スキル
 ========================= */
 
@@ -1001,25 +923,18 @@ action(){
 if(battleEnd)return;
 
 if(playerMP<20){
-
 log("MP不足");
-
 return;
-
 }
 
 playerMP-=20;
 
 let dmg=
-calcDamage(
-attack*3
-);
+calcDamage(attack*3);
 
 enemyHP-=dmg;
 
-log(
-"🔥 "+dmg
-);
+log("🔥 "+dmg);
 
 battleCheck();
 
@@ -1035,33 +950,23 @@ action(){
 if(battleEnd)return;
 
 if(playerMP<15){
-
 log("MP不足");
-
 return;
-
 }
 
 playerMP-=15;
 
 let dmg=
-calcDamage(
-attack*2
-);
+calcDamage(attack*2);
 
 enemyHP-=dmg;
 
 if(Math.random()<0.5){
-
 enemyFreeze=2;
-
 log("❄凍結！");
-
 }
 
-log(
-"❄ "+dmg
-);
+log("❄ "+dmg);
 
 battleCheck();
 
@@ -1077,33 +982,23 @@ action(){
 if(battleEnd)return;
 
 if(playerMP<25){
-
 log("MP不足");
-
 return;
-
 }
 
 playerMP-=25;
 
 let dmg=
-calcDamage(
-attack*2.5
-);
+calcDamage(attack*2.5);
 
 enemyHP-=dmg;
 
 if(Math.random()<0.5){
-
 enemyParalyze=2;
-
 log("⚡麻痺！");
-
 }
 
-log(
-"⚡ "+dmg
-);
+log("⚡ "+dmg);
 
 battleCheck();
 
@@ -1119,11 +1014,8 @@ action(){
 if(battleEnd)return;
 
 if(playerMP<15){
-
 log("MP不足");
-
 return;
-
 }
 
 playerMP-=15;
@@ -1136,10 +1028,7 @@ playerHP+heal,
 playerMax
 );
 
-log(
-"💖 "+heal+
-"回復"
-);
+log("💖 "+heal+"回復");
 
 update();
 
@@ -1157,26 +1046,19 @@ action(){
 if(battleEnd)return;
 
 if(playerMP<20){
-
 log("MP不足");
-
 return;
-
 }
 
 playerMP-=20;
 
 let dmg=
-calcDamage(
-attack*2
-);
+calcDamage(attack*2);
 
 enemyHP-=dmg;
 
 let heal=
-Math.floor(
-dmg/2
-);
+Math.floor(dmg/2);
 
 playerHP=
 Math.min(
@@ -1186,8 +1068,7 @@ playerMax
 
 log(
 "🩸 "+dmg+
-" / 回復 "+
-heal
+" / 回復 "+heal
 );
 
 battleCheck();
@@ -1204,19 +1085,14 @@ action(){
 if(battleEnd)return;
 
 if(playerMP<20){
-
 log("MP不足");
-
 return;
-
 }
 
 playerMP-=20;
 
 let heal=
-Math.floor(
-playerMax*0.25
-);
+Math.floor(playerMax*0.25);
 
 playerHP=
 Math.min(
@@ -1224,10 +1100,7 @@ playerHP+heal,
 playerMax
 );
 
-log(
-"✨ "+heal+
-"回復"
-);
+log("✨ "+heal+"回復");
 
 update();
 
@@ -1292,9 +1165,7 @@ enemyDamage*2<=0
 
 auto=false;
 
-log(
-"⚠オート停止"
-);
+log("⚠オート停止");
 
 updateAutoButton();
 
@@ -1340,10 +1211,7 @@ playerAttack();
 
 }
 
-setInterval(
-autoBattle,
-900
-);
+setInterval(autoBattle,900);
 
 
 function toggleAuto(){
@@ -1381,24 +1249,18 @@ let types=[
 
 let type=
 types[
-Math.floor(
-Math.random()*3
-)
+Math.floor(Math.random()*3)
 ];
 
 let rarityIndex=
-Math.floor(
-Math.random()*5
-);
+Math.floor(Math.random()*5);
 
 if(boss){
 
 rarityIndex=
 Math.max(
 2,
-Math.floor(
-Math.random()*5
-)
+Math.floor(Math.random()*5)
 );
 
 }
@@ -1407,26 +1269,27 @@ let rarity=
 rarities[rarityIndex];
 
 let boost=
-1+
-Math.random()*2;
+1+Math.random()*2;
 
 return{
 
 id:
-Date.now()+
-Math.random(),
+Date.now()+Math.random(),
 
 type,
 
 rarity:rarityIndex,
 
 atk:
+Math.max(
+1,
 Math.floor(
-(Math.random()*20+
-floor*0.5)
+(Math.random()*20+floor*0.5)
 *
 boost*
 rarity.mult
+*0.05
+)
 ),
 
 def:
@@ -1457,35 +1320,6 @@ plus:0
 
 /* =========================
 装備名
-========================= */
-
-function getItemName(item){
-
-let icon=
-item.type==="sword"
-?"⚔"
-:
-item.type==="armor"
-?"🛡"
-:"💍";
-
-let typeName=
-item.type==="sword"
-?"剣"
-:
-item.type==="armor"
-?"鎧"
-:"指輪";
-
-return `
-${icon}${rarities[item.rarity].label}${typeName}
-`;
-
-}
-
-
-/* =========================
-インベントリ
 ========================= */
 
 function drawInventory(){
@@ -1556,9 +1390,7 @@ equipped[item.type];
 
 if(old===item){
 
-log(
-"すでに装備中"
-);
+log("すでに装備中");
 
 return;
 
@@ -1567,11 +1399,8 @@ return;
 if(old){
 
 attack-=old.atk;
-
 defense-=old.def;
-
 playerMaxMP-=old.mp;
-
 critRate-=old.crit;
 
 }
@@ -1579,23 +1408,14 @@ critRate-=old.crit;
 equipped[item.type]=item;
 
 attack+=item.atk;
-
 defense+=item.def;
-
 playerMaxMP+=item.mp;
-
 critRate+=item.crit;
 
 playerMP=
-Math.min(
-playerMP,
-playerMaxMP
-);
+Math.min(playerMP,playerMaxMP);
 
-log(
-"🆙"+
-getItemName(item)
-);
+log("🆙"+getItemName(item));
 
 drawInventory();
 
@@ -1616,11 +1436,7 @@ if(!item)return;
 
 let cost=
 Math.floor(
-20*
-Math.pow(
-2,
-item.plus
-)
+20*Math.pow(2,item.plus)
 );
 
 if(gold<cost){
@@ -1637,11 +1453,8 @@ equipped[item.type]===item;
 if(wasEquipped){
 
 attack-=item.atk;
-
 defense-=item.def;
-
 playerMaxMP-=item.mp;
-
 critRate-=item.crit;
 
 }
@@ -1651,37 +1464,25 @@ gold-=cost;
 item.plus++;
 
 item.atk=
-Math.floor(
-item.atk*1.1
-);
+Math.floor(item.atk*1.05);
 
 item.def=
-Math.floor(
-item.def*1.1
-);
+Math.floor(item.def*1.1);
 
 item.mp=
-Math.floor(
-item.mp*1.1
-);
+Math.floor(item.mp*1.1);
 
 item.crit+=0.002;
 
 if(wasEquipped){
 
 attack+=item.atk;
-
 defense+=item.def;
-
 playerMaxMP+=item.mp;
-
 critRate+=item.crit;
 
 playerMP=
-Math.min(
-playerMP,
-playerMaxMP
-);
+Math.min(playerMP,playerMaxMP);
 
 }
 
@@ -1710,13 +1511,9 @@ let item=inventory[i];
 
 if(!item)return;
 
-if(
-equipped[item.type]===item
-){
+if(equipped[item.type]===item){
 
-log(
-"⚠装備中は売れません"
-);
+log("⚠装備中は売れません");
 
 return;
 
@@ -1731,20 +1528,14 @@ gold+=value;
 
 inventory.splice(i,1);
 
-log(
-"💰売却 +"+
-value+
-"G"
-);
+log("💰売却 +"+value+"G");
 
 drawInventory();
 
 update();
 
 }
-
-
-/* =========================
+  /* =========================
 自動売却
 ========================= */
 
@@ -1805,73 +1596,33 @@ document.getElementById(
 }
 
 
-/*
-1個の装備が
-自動売却条件に合うか
-*/
-
 function shouldAutoSell(item){
 
 if(!item)return false;
 
-
-/* 装備中は保護 */
-
-if(
-equipped[item.type]===item
-)return false;
-
-
-/* 指定レア度を超えるものは保護 */
-
-if(
-item.rarity>
-autoSellRarity
-){
-
+if(equipped[item.type]===item)
 return false;
 
-}
-
-
-/* 条件 */
+if(item.rarity>autoSellRarity)
+return false;
 
 let conditions=[
 
 item.atk<=autoSellATK,
-
 item.def<=autoSellDEF,
-
 item.mp<=autoSellMP,
-
 item.plus<=autoSellPlus
 
 ];
 
-
-/*
-すべて満たす
-*/
-
 if(autoSellRequireAll){
-
 return conditions.every(Boolean);
-
 }
-
-
-/*
-どれか1つ満たす
-*/
 
 return conditions.some(Boolean);
 
 }
 
-
-/*
-自動売却本体
-*/
 
 function autoSell(){
 
@@ -1879,10 +1630,8 @@ readAutoSellSettings();
 
 if(!autoSellEnabled)return;
 
-if(
-inventory.length<
-autoSellLimit
-)return;
+if(inventory.length<autoSellLimit)
+return;
 
 let sold=0;
 let money=0;
@@ -1893,17 +1642,13 @@ i>=0;
 i--
 ){
 
-if(
-inventory.length<
-autoSellLimit
-)break;
+if(inventory.length<autoSellLimit)
+break;
 
-let item=
-inventory[i];
+let item=inventory[i];
 
-if(
-!shouldAutoSell(item)
-)continue;
+if(!shouldAutoSell(item))
+continue;
 
 let value=
 20+
@@ -1911,7 +1656,6 @@ item.rarity*30+
 item.plus*10;
 
 gold+=value;
-
 money+=value;
 
 inventory.splice(i,1);
@@ -1931,7 +1675,6 @@ money+
 );
 
 drawInventory();
-
 update();
 
 }
@@ -1939,19 +1682,9 @@ update();
 }
 
 
-/*
-手動実行
-*/
-
 function autoSellNow(){
 
 readAutoSellSettings();
-
-/*
-手動実行では
-インベントリ上限に関係なく
-条件に合う装備を全部売る
-*/
 
 let sold=0;
 let money=0;
@@ -1962,12 +1695,10 @@ i>=0;
 i--
 ){
 
-let item=
-inventory[i];
+let item=inventory[i];
 
-if(
-!shouldAutoSell(item)
-)continue;
+if(!shouldAutoSell(item))
+continue;
 
 let value=
 20+
@@ -1975,7 +1706,6 @@ item.rarity*30+
 item.plus*10;
 
 gold+=value;
-
 money+=value;
 
 inventory.splice(i,1);
@@ -1986,9 +1716,7 @@ sold++;
 
 if(sold===0){
 
-log(
-"🤖売却対象なし"
-);
+log("🤖売却対象なし");
 
 }else{
 
@@ -2003,7 +1731,6 @@ money+
 }
 
 drawInventory();
-
 update();
 
 }
@@ -2050,39 +1777,29 @@ break;
 
 if(!found){
 
-log(
-"🔨同じ装備3個が必要"
-);
+log("🔨同じ装備3個が必要");
 
 return;
 
 }
 
-let items=
-found.items;
+let items=found.items;
 
 if(
 items.some(
-x=>
-equipped[x.type]===x
+x=>equipped[x.type]===x
 )
 ){
 
-log(
-"⚠装備中は合成不可"
-);
+log("⚠装備中は合成不可");
 
 return;
 
 }
 
-if(
-found.item.rarity>=4
-){
+if(found.item.rarity>=4){
 
-log(
-"最高レアです"
-);
+log("最高レアです");
 
 return;
 
@@ -2090,59 +1807,40 @@ return;
 
 items.forEach(item=>{
 
-let index=
-inventory.indexOf(item);
+let index=inventory.indexOf(item);
 
 if(index>=0){
-
-inventory.splice(
-index,
-1
-);
-
+inventory.splice(index,1);
 }
 
 });
 
 let newItem=
 JSON.parse(
-JSON.stringify(
-found.item
-)
+JSON.stringify(found.item)
 );
 
 newItem.id=
-Date.now()+
-Math.random();
+Date.now()+Math.random();
 
 newItem.rarity++;
 
 newItem.atk=
-Math.floor(
-newItem.atk*1.5
-);
+Math.floor(newItem.atk*1.2);
 
 newItem.def=
-Math.floor(
-newItem.def*1.5
-);
+Math.floor(newItem.def*1.5);
 
 newItem.mp=
-Math.floor(
-newItem.mp*1.5
-);
+Math.floor(newItem.mp*1.5);
 
 newItem.crit*=1.2;
 
-inventory.push(
-newItem
-);
+inventory.push(newItem);
 
 log(
 "🔨合成成功！ "+
-rarities[
-newItem.rarity
-].label
+rarities[newItem.rarity].label
 );
 
 drawInventory();
@@ -2206,17 +1904,13 @@ isBackTower
 ?0.35
 :0.25;
 
-if(
-Math.random()<chance
-){
+if(Math.random()<chance){
 
 inventory.push(
 createItem(false)
 );
 
-log(
-"🎁装備ドロップ！"
-);
+log("🎁装備ドロップ！");
 
 autoSell();
 
@@ -2249,9 +1943,7 @@ playerHP+50,
 playerMax
 );
 
-log(
-"🧪HP回復"
-);
+log("🧪HP回復");
 
 update();
 
@@ -2277,9 +1969,7 @@ inventory.push(item);
 
 log(
 "🎰ガチャ "+
-rarities[
-item.rarity
-].label
+rarities[item.rarity].label
 );
 
 autoSell();
@@ -2306,9 +1996,7 @@ spawnEnemy();
 update();
 
 }
-
-
-/* =========================
+  /* =========================
 レベルアップ
 ========================= */
 
@@ -2316,18 +2004,14 @@ function levelUp(){
 
 let leveled=false;
 
-while(
-exp>=expMax
-){
+while(exp>=expMax){
 
 exp-=expMax;
 
 level++;
 
 expMax=
-Math.floor(
-expMax*1.4
-);
+Math.floor(expMax*1.4);
 
 playerMax+=20;
 
@@ -2337,11 +2021,9 @@ defense+=1;
 
 playerMaxMP+=10;
 
-playerHP=
-playerMax;
+playerHP=playerMax;
 
-playerMP=
-playerMaxMP;
+playerMP=playerMaxMP;
 
 leveled=true;
 
@@ -2354,48 +2036,32 @@ level+
 
 /* 5レベル */
 
-if(
-level%5===0
-){
+if(level%5===0){
 
 let bonus=
 createItem(false);
 
 bonus.rarity=
-Math.min(
-4,
-bonus.rarity+1
-);
+Math.min(4,bonus.rarity+1);
 
 bonus.atk=
-Math.floor(
-bonus.atk*1.5
-);
+Math.floor(bonus.atk*1.5);
 
 bonus.def=
-Math.floor(
-bonus.def*1.5
-);
+Math.floor(bonus.def*1.5);
 
 bonus.mp=
-Math.floor(
-bonus.mp*1.5
-);
+Math.floor(bonus.mp*1.5);
 
-inventory.push(
-bonus
-);
+inventory.push(bonus);
 
 attack+=5;
 
 playerMax+=30;
 
-playerHP=
-playerMax;
+playerHP=playerMax;
 
-log(
-"🌟5Lvボーナス装備！"
-);
+log("🌟5Lvボーナス装備！");
 
 autoSell();
 
@@ -2404,9 +2070,7 @@ autoSell();
 }
 
 if(leveled){
-
 drawInventory();
-
 }
 
 }
@@ -2432,25 +2096,17 @@ confirm(
 if(choice){
 
 let data=
-localStorage.getItem(
-"towerRPG"
-);
+localStorage.getItem("towerRPG");
 
 if(data){
-
 load();
-
 }else{
-
 location.reload();
-
 }
 
 }else{
 
-localStorage.removeItem(
-"towerRPG"
-);
+localStorage.removeItem("towerRPG");
 
 location.reload();
 
@@ -2467,9 +2123,7 @@ function enterBackTower(){
 
 if(!backTowerUnlocked){
 
-log(
-"まだ解放されていません"
-);
+log("まだ解放されていません");
 
 return;
 
@@ -2481,9 +2135,7 @@ floor=1;
 
 battleEnd=false;
 
-log(
-"🌌裏の塔へ進んだ！"
-);
+log("🌌裏の塔へ進んだ！");
 
 spawnEnemy();
 
@@ -2516,6 +2168,8 @@ function save(){
 readAutoSellSettings();
 
 let data={
+
+balanceVersion:4.4,
 
 floor,
 level,
@@ -2558,9 +2212,7 @@ localStorage.setItem(
 JSON.stringify(data)
 );
 
-log(
-"💾セーブ完了"
-);
+log("💾セーブ完了");
 
 }
 
@@ -2572,15 +2224,11 @@ log(
 function load(){
 
 let data=
-localStorage.getItem(
-"towerRPG"
-);
+localStorage.getItem("towerRPG");
 
 if(!data){
 
-log(
-"セーブデータなし"
-);
+log("セーブデータなし");
 
 return;
 
@@ -2601,20 +2249,37 @@ expMax=d.expMax||10;
 playerMax=d.playerMax||100;
 
 playerHP=
-d.playerHP||
-playerMax;
+d.playerHP||playerMax;
 
 playerMaxMP=
-d.playerMaxMP||
-50;
+d.playerMaxMP||50;
 
 playerMP=
-d.playerMP||
-playerMaxMP;
+d.playerMP||playerMaxMP;
 
 gold=d.gold||100;
 
 inventory=d.inventory||[];
+
+
+/* V4.3以前の装備攻撃力を調整 */
+
+if((d.balanceVersion||0)<4.4){
+
+inventory=inventory.map(item=>({
+
+...item,
+
+atk:Math.max(
+1,
+Math.floor(
+(Number(item.atk)||0)*0.05
+)
+)
+
+}));
+
+}
 
 isBackTower=
 d.isBackTower||false;
@@ -2635,7 +2300,7 @@ autoSellRarity=
 d.autoSellRarity||0;
 
 autoSellATK=
-d.autoSellATK??20;
+d.autoSellATK??2;
 
 autoSellDEF=
 d.autoSellDEF??15;
@@ -2654,43 +2319,35 @@ d.autoSellRequireAll!==false;
 
 document.getElementById(
 "autoSellEnabled"
-).checked=
-autoSellEnabled;
+).checked=autoSellEnabled;
 
 document.getElementById(
 "autoSellLimit"
-).value=
-autoSellLimit;
+).value=autoSellLimit;
 
 document.getElementById(
 "autoSellRarity"
-).value=
-autoSellRarity;
+).value=autoSellRarity;
 
 document.getElementById(
 "autoSellATK"
-).value=
-autoSellATK;
+).value=autoSellATK;
 
 document.getElementById(
 "autoSellDEF"
-).value=
-autoSellDEF;
+).value=autoSellDEF;
 
 document.getElementById(
 "autoSellMP"
-).value=
-autoSellMP;
+).value=autoSellMP;
 
 document.getElementById(
 "autoSellPlus"
-).value=
-autoSellPlus;
+).value=autoSellPlus;
 
 document.getElementById(
 "autoSellRequireAll"
-).checked=
-autoSellRequireAll;
+).checked=autoSellRequireAll;
 
 
 /* 基礎ステータス再構築 */
@@ -2715,16 +2372,14 @@ ring:null
 /* アイテム復元 */
 
 inventory=
-inventory.map(
-item=>({
+inventory.map(item=>({
 
 id:
 item.id||
 Date.now()+Math.random(),
 
 type:
-item.type||
-"sword",
+item.type||"sword",
 
 rarity:
 item.rarity||0,
@@ -2744,8 +2399,7 @@ item.crit||0,
 plus:
 item.plus||0
 
-})
-);
+}));
 
 
 /* 装備復元 */
@@ -2757,15 +2411,13 @@ let type of
 ["sword","armor","ring"]
 ){
 
-let saved=
-d.equipped[type];
+let saved=d.equipped[type];
 
 if(!saved)continue;
 
 let item=
 inventory.find(
-x=>
-x.id===saved.id
+x=>x.id===saved.id
 );
 
 if(item){
@@ -2787,19 +2439,13 @@ critRate+=item.crit;
 }
 
 playerMP=
-Math.min(
-playerMP,
-playerMaxMP
-);
+Math.min(playerMP,playerMaxMP);
 
-if(
-backTowerUnlocked
-){
+if(backTowerUnlocked){
 
 document.getElementById(
 "backTowerPanel"
-).style.display=
-"block";
+).style.display="block";
 
 }
 
@@ -2809,17 +2455,13 @@ drawInventory();
 
 update();
 
-log(
-"📂ロード完了"
-);
+log("📂ロード完了");
 
 }catch(e){
 
 console.log(e);
 
-log(
-"⚠ロード失敗"
-);
+log("⚠ロード失敗");
 
 }
 
@@ -2835,100 +2477,74 @@ function update(){
 levelUp();
 
 enemyHP=
-Math.max(
-0,
-enemyHP
-);
+Math.max(0,enemyHP);
 
 playerHP=
-Math.max(
-0,
-playerHP
-);
+Math.max(0,playerHP);
 
 playerMP=
 Math.max(
 0,
-Math.min(
-playerMP,
-playerMaxMP
-)
+Math.min(playerMP,playerMaxMP)
 );
 
 document.getElementById(
 "floor"
-).innerText=
-floor;
+).innerText=floor;
 
 document.getElementById(
 "hp"
 ).innerText=
-playerHP+
-"/"+
-playerMax;
+playerHP+"/"+playerMax;
 
 document.getElementById(
 "mp"
 ).innerText=
-playerMP+
-"/"+
-playerMaxMP;
+playerMP+"/"+playerMaxMP;
 
 document.getElementById(
 "level"
-).innerText=
-level;
+).innerText=level;
 
 document.getElementById(
 "exp"
 ).innerText=
-exp+
-"/"+
-expMax;
+exp+"/"+expMax;
 
 document.getElementById(
 "gold"
-).innerText=
-gold;
+).innerText=gold;
 
 document.getElementById(
 "enemyHP"
 ).innerText=
-enemyHP+
-"/"+
-enemyMax;
+enemyHP+"/"+enemyMax;
 
 
 /* HP */
 
 let hpPercent=
 playerMax>0
-?
-playerHP/playerMax*100
-:
-0;
+?playerHP/playerMax*100
+:0;
 
 document.getElementById(
 "hpbar"
 ).style.width=
-hpPercent+
-"%";
+hpPercent+"%";
 
 
 /* 敵 */
 
 let enemyPercent=
 enemyMax>0
-?
-enemyHP/enemyMax*100
-:
-0;
+?enemyHP/enemyMax*100
+:0;
 
 document.getElementById(
 "enemybar"
 ).style.width=
-enemyPercent+
-"%";
+enemyPercent+"%";
 
 
 /* 塔名 */
@@ -2937,10 +2553,8 @@ document.getElementById(
 "towerName"
 ).innerHTML=
 isBackTower
-?
-"🌌 <span class='backTower'>裏の塔</span>"
-:
-"🏯 通常の塔";
+?"🌌 <span class='backTower'>裏の塔</span>"
+:"🏯 通常の塔";
 
 
 /* 状態異常 */
@@ -2972,14 +2586,11 @@ document.getElementById(
 ).innerText=
 es.join(" ");
 
-if(
-backTowerUnlocked
-){
+if(backTowerUnlocked){
 
 document.getElementById(
 "backTowerPanel"
-).style.display=
-"block";
+).style.display="block";
 
 }
 
@@ -3002,4 +2613,3 @@ update();
 
 </body>
 </html>
-```
