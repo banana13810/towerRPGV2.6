@@ -1912,9 +1912,65 @@ createItem(false)
 
 log("🎁装備ドロップ！");
 
-autoSell();
 
-drawInventory();
+function autoSell(){
+
+readAutoSellSettings();
+
+if(!autoSellEnabled)return;
+
+if(
+inventory.length<
+autoSellLimit
+)return;
+
+let sold=0;
+let money=0;
+
+for(
+let i=inventory.length-1;
+i>=0;
+i--
+){
+
+if(
+inventory.length<
+autoSellLimit
+)break;
+
+let item=
+inventory[i];
+
+if(
+!shouldAutoSell(item)
+)continue;
+
+let value=
+20+
+item.rarity*30+
+item.plus*10;
+
+gold+=value;
+
+money+=value;
+
+inventory.splice(i,1);
+
+sold++;
+
+}
+
+if(sold>0){
+
+log(
+"🤖自動売却 "+
+sold+
+"個 / +"+
+money+
+"G"
+);
+
+}
 
 }
 
