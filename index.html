@@ -1913,6 +1913,7 @@ createItem(false)
 log("🎁装備ドロップ！");
 
 
+
 function autoSell(){
 
 readAutoSellSettings();
@@ -1938,8 +1939,7 @@ inventory.length<
 autoSellLimit
 )break;
 
-let item=
-inventory[i];
+let item=inventory[i];
 
 if(
 !shouldAutoSell(item)
@@ -1951,12 +1951,32 @@ item.rarity*30+
 item.plus*10;
 
 gold+=value;
-
 money+=value;
 
 inventory.splice(i,1);
 
 sold++;
+
+}
+
+if(sold>0){
+
+log(
+"🤖自動売却 "+
+sold+
+"個 / +"+
+money+
+"G"
+);
+
+drawInventory();
+
+update();
+
+}
+
+}
+
 
 }
 
