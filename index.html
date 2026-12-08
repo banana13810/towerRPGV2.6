@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>塔RPG V4.4.4</title>
+<title>塔RPG V4.4.1</title>
 <style>
 *{box-sizing:border-box}
 body{ background:#111; color:white; font-family:sans-serif; margin:0; }
@@ -38,7 +38,7 @@ input[type="number"]{ width:70px; }
 </head>
 <body>
 <div class="game">
-<h2>🏯塔RPG V4.4.4</h2>
+<h2>🏯塔RPG V4.4.1</h2>
 <div class="panel">
   <div id="towerName">🏯 通常の塔</div>
   <div id="enemy" class="enemyName"></div>
@@ -226,7 +226,7 @@ function spawnEnemy() {
   enemyParalyze = 0;
   let scale = isBackTower ? 2.5 : 1;
   let list = new Array("スライム", "ゴブリン", "オオカミ", "骸骨", "魔法使い", "ダークナイト");
-  enemy = list[Math.floor(Math.random() * list.length)];
+  enemy = list.at(Math.floor(Math.random() * list.length));
   enemyMax = Math.floor((20 + floor * 6) * scale);
 
   if (floor % 50 === 0) {
@@ -433,9 +433,13 @@ enemyAttack();
 }
 }
 );
+function useSkill(index) {
+let s = skills.at(index);
+if (s) s.action();
+}
 /* ========================= スキル表示 ========================= */
 function drawSkills() {
-document.getElementById("skills").innerHTML = skills.map((s, i) => <button onclick="skills[${i}].action()">${s.name} ${s.cost}MP</button>).join("");
+document.getElementById("skills").innerHTML = skills.map((s, i) => <button onclick="useSkill(${i})">${s.name} ${s.cost}MP</button>).join("");
 }
 /* ========================= オート ========================= */
 function autoBattle() {
@@ -449,12 +453,13 @@ updateAutoButton();
 return;
 }
 if (playerHP / playerMax < 0.4 && playerMP >= 15) {
-skills[3].action();
+useSkill(3);
 return;
 }
 let p = Number(document.getElementById("prioritySkill").value);
-if (playerMP >= skills[p].cost) {
-skills[p].action();
+let targetSkill = skills.at(p);
+if (targetSkill && playerMP >= targetSkill.cost) {
+targetSkill.action();
 } else {
 playerAttack();
 }
@@ -470,12 +475,12 @@ document.getElementById("autoButton").innerText = auto ? "🤖オート ON" : "�
 /* ========================= 装備作成・名称 ========================= */
 function createItem(boss = false) {
 let types = new Array("sword", "armor", "ring");
-let type = types[Math.floor(Math.random() * 3)];
+let type = types.at(Math.floor(Math.random() * 3));
 let rarityIndex = Math.floor(Math.random() * 5);
 if (boss) {
 rarityIndex = Math.max(2, Math.floor(Math.random() * 5));
 }
-let rarity = rarities[rarityIndex];
+let rarity = rarities.at(rarityIndex);
 let boost = 1 + Math.random() * 2;
 return {
 id: Date.now() + Math.random(),
@@ -490,14 +495,14 @@ plus: 0
 }
 function getItemName(item) {
 const typeNames = { sword: "🗡剣", armor: "🛡鎧", ring: "💍指輪" };
-return rarities[item.rarity].label + "の" + (typeNames[item.type] || "装備");
+return rarities.at(item.rarity).label + "の" + (typeNames[item.type] || "装備");
 }
 function drawInventory() {
-document.getElementById("inventory").innerHTML = inventory.map((item, index) => <div class="item ${rarities[item.rarity].color}"> ${getItemName(item)} +${item.plus} ${equipped[item.type] === item ? "<b>【装備中】</b>" : ""} <br> ATK:${item.atk}<br> DEF:${item.def}<br> MP:${item.mp}<br> CRIT: ${(item.crit * 100).toFixed(1)}% <br> <button onclick="equip(${index})">装備</button> <button onclick="upgrade(${index})">強化</button> <button onclick="sell(${index})">売却</button> </div>).join("");
+document.getElementById("inventory").innerHTML = inventory.map((item, index) => <div class="item ${rarities.at(item.rarity).color}"> ${getItemName(item)} +${item.plus} ${equipped[item.type] === item ? "<b>【装備中】</b>" : ""} <br> ATK:${item.atk}<br> DEF:${item.def}<br> MP:${item.mp}<br> CRIT: ${(item.crit * 100).toFixed(1)}% <br> <button onclick="equip(${index})">装備</button> <button onclick="upgrade(${index})">強化</button> <button onclick="sell(${index})">売却</button> </div>).join("");
 }
 /* ========================= 装備 ========================= */
 function equip(i) {
-let item = inventory[i];
+let item = inventory.at(i);
 if (!item) return;
 let old = equipped[item.type];
 if (old === item) {
@@ -522,7 +527,7 @@ update();
 }
 /* ========================= 強化 ========================= */
 function upgrade(i) {
-let item = inventory[i];
+let item = inventory.at(i);
 if (!item) return;
 let cost = Math.floor(20 * Math.pow(2, item.plus));
 if (gold < cost) {
@@ -555,7 +560,7 @@ update();
 }
 /* ========================= 売却 ========================= */
 function sell(i) {
-let item = inventory[i];
+let item = inventory.at(i);
 if (!item) return;
 if (equipped[item.type] === item) {
 log("⚠装備中は売れません");
@@ -602,7 +607,7 @@ let sold = 0;
 let money = 0;
 for (let i = inventory.length - 1; i >= 0; i--) {
 if (inventory.length < autoSellLimit) break;
-let item = inventory[i];
+let item = inventory.at(i);
 if (!shouldAutoSell(item)) continue;
 let value = 20 + item.rarity * 30 + item.plus * 10;
 gold += value;
@@ -621,7 +626,7 @@ readAutoSellSettings();
 let sold = 0;
 let money = 0;
 for (let i = inventory.length - 1; i >= 0; i--) {
-let item = inventory[i];
+let item = inventory.at(i);
 if (!shouldAutoSell(item)) continue;
 let value = 20 + item.rarity * 30 + item.plus * 10;
 gold += value;
@@ -641,7 +646,7 @@ update();
 function combine() {
 let found = null;
 for (let i = 0; i < inventory.length; i++) {
-let a = inventory[i];
+let a = inventory.at(i);
 if (a.plus < 10) continue;
 let same = inventory.filter(x => x.type === a.type && x.rarity === a.rarity && x.plus === a.plus && equipped[x.type] !== x);
 if (same.length >= 3) {
@@ -671,7 +676,7 @@ newItem.def = Math.floor(newItem.def * 1.5);
 newItem.mp = Math.floor(newItem.mp * 1.5);
 newItem.crit *= 1.2;
 inventory.push(newItem);
-log("🔨合成成功！ " + rarities[newItem.rarity].label);
+log("🔨合成成功！ " + rarities.at(newItem.rarity).label);
 drawInventory();
 }
 /* ========================= ソート ========================= */
@@ -702,7 +707,7 @@ if (gold < 100) { log("💸金不足"); return; }
 gold -= 100;
 let item = createItem(false);
 inventory.push(item);
-log("🎰ガチャ " + rarities[item.rarity].label);
+log("🎰ガチャ " + rarities.at(item.rarity).label);
 autoSell();
 drawInventory();
 update();
