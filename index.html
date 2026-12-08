@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>塔RPG V4.4.3</title>
+<title>塔RPG V4.4.1</title>
 <style>
 *{box-sizing:border-box}
 body{ background:#111; color:white; font-family:sans-serif; margin:0; }
@@ -38,7 +38,7 @@ input[type="number"]{ width:70px; }
 </head>
 <body>
 <div class="game">
-<h2>🏯塔RPG V4.4.3</h2>
+<h2>🏯塔RPG V4.4.1</h2>
 <div class="panel">
   <div id="towerName">🏯 通常の塔</div>
   <div id="enemy" class="enemyName"></div>
@@ -165,9 +165,9 @@ let enemy = "";
 let enemyHP = 0;
 let enemyMax = 0;
 let auto = false;
-let inventory = [];
+let inventory = new Array();
 let equipped = { sword: null, armor: null, ring: null };
-let logHistory = [];
+let logHistory = new Array();
 let battleEnd = false;
 let critRate = 0.05;
 let critDamage = 2;
@@ -190,13 +190,13 @@ let autoSellPlus = 9;
 let autoSellRequireAll = true;
 
 /* ========================= レアリティ ========================= */
-const rarities = [
+const rarities = new Array(
   { name: "common", label: "通常", mult: 1, color: "common" },
   { name: "rare", label: "レア", mult: 1.4, color: "rare" },
   { name: "epic", label: "エピック", mult: 2, color: "epic" },
   { name: "legend", label: "レジェンド", mult: 3, color: "legend" },
   { name: "mythic", label: "ミシック", mult: 5, color: "mythic" }
-];
+);
 
 /* ========================= ログ ========================= */
 function log(t) {
@@ -225,7 +225,7 @@ function spawnEnemy() {
   enemyFreeze = 0;
   enemyParalyze = 0;
   let scale = isBackTower ? 2.5 : 1;
-  let list = ["スライム", "ゴブリン", "オオカミ", "骸骨", "魔法使い", "ダークナイト"];
+  let list = new Array("スライム", "ゴブリン", "オオカミ", "骸骨", "魔法使い", "ダークナイト");
   enemy = list[Math.floor(Math.random() * list.length)];
   enemyMax = Math.floor((20 + floor * 6) * scale);
 
@@ -349,7 +349,7 @@ function battleCheck() {
     drawInventory();
     update();
     let token = battleToken;
-    setTimeout(() => {
+setTimeout(() => {
 if (token !== battleToken) return;
 nextFloor();
 }, 400);
@@ -359,7 +359,7 @@ enemyAttack();
 update();
 }
 /* ========================= スキル ========================= */
-let skills = [
+let skills = new Array(
 {
 name: "🔥", cost: 20, action() {
 if (battleEnd) return;
@@ -432,7 +432,7 @@ update();
 enemyAttack();
 }
 }
-];
+);
 /* ========================= スキル表示 ========================= */
 function drawSkills() {
 document.getElementById("skills").innerHTML = skills.map((s, i) => <button onclick="skills[${i}].action()">${s.name} ${s.cost}MP</button>).join("");
@@ -469,7 +469,7 @@ document.getElementById("autoButton").innerText = auto ? "🤖オート ON" : "�
 }
 /* ========================= 装備作成・名称 ========================= */
 function createItem(boss = false) {
-let types = ["sword", "armor", "ring"];
+let types = new Array("sword", "armor", "ring");
 let type = types[Math.floor(Math.random() * 3)];
 let rarityIndex = Math.floor(Math.random() * 5);
 if (boss) {
@@ -583,12 +583,12 @@ function shouldAutoSell(item) {
 if (!item) return false;
 if (equipped[item.type] === item) return false;
 if (item.rarity > autoSellRarity) return false;
-let conditions = [
+let conditions = new Array(
 item.atk <= autoSellATK,
 item.def <= autoSellDEF,
 item.mp <= autoSellMP,
 item.plus <= autoSellPlus
-];
+);
 if (autoSellRequireAll) {
 return conditions.every(Boolean);
 }
@@ -814,7 +814,7 @@ playerHP = d.playerHP || playerMax;
 playerMaxMP = d.playerMaxMP || 50;
 playerMP = d.playerMP || playerMaxMP;
 gold = d.gold || 100;
-inventory = d.inventory || [];
+inventory = d.inventory || new Array();
 if ((d.balanceVersion || 0) < 4.4) {
 inventory = inventory.map(item => ({
 ...item,
@@ -855,7 +855,8 @@ crit: item.crit || 0,
 plus: item.plus || 0
 }));
 if (d.equipped) {
-for (let type of ["sword", "armor", "ring"]) {
+let slotTypes = new Array("sword", "armor", "ring");
+for (let type of slotTypes) {
 let saved = d.equipped[type];
 if (!saved) continue;
 let item = inventory.find(x => x.id === saved.id);
@@ -901,11 +902,11 @@ document.getElementById("enemybar").style.width = enemyPercent + "%";
 document.getElementById("towerName").innerHTML = isBackTower
 ? "🌌 裏の塔"
 : "🏯 通常の塔";
-let ps = [];
+let ps = new Array();
 if (playerFreeze > 0) ps.push("❄凍結");
 if (playerParalyze > 0) ps.push("⚡麻痺");
 document.getElementById("playerStatus").innerText = ps.join(" ");
-let es = [];
+let es = new Array();
 if (enemyFreeze > 0) es.push("❄凍結");
 if (enemyParalyze > 0) es.push("⚡麻痺");
 document.getElementById("enemyStatus").innerText = es.join(" ");
