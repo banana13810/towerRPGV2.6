@@ -503,12 +503,13 @@ function createItem(boss = false) {
     type: type,
     rarity: rarityIndex,
     atk: Math.max(1, Math.floor((Math.random() * 20 + floor * 0.5) * boost * rarity.mult * 0.05)),
-    def: Math.floor(Math.random() * 15 * boost * rarity.mult),
-    mp: Math.floor(Math.random() * 20 * boost * rarity.mult),
-    crit: Math.random() * 0.05 * rarity.mult,
+    def: Math.max(1, Math.floor((Math.random() * 10 + floor * 0.3) * boost * rarity.mult * 0.08)),
+    mp: Math.max(1, Math.floor((Math.random() * 15 + floor * 0.4) * boost * rarity.mult * 0.12)),
+    crit: Math.random() * 0.03 * rarity.mult,
     plus: 0
   };
 }
+
 
 function getItemName(item) {
   const typeNames = { sword: "🗡剣", armor: "🛡鎧", ring: "💍指輪" };
